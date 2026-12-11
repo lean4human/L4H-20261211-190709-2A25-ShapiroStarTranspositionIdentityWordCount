@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190709-2A25-ShapiroStarTranspositionIdentityWordCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $e$, let $K_{1,e}$ be the star with one center and $e$ leaves. Let $c_{2e}(K_{1,e})$ count the words $(a_1,\\ldots,a_{2e})$ in its edges that use every edge at least once and satisfy $\\tau_{a_1}\\cdots\\tau_{a_{2e}}=1$. Then\n\n$$c_{2e}(K_{1,e})=\\frac{(2e)!}{(e+1)!}=e!\\operatorname{Cat}_e.$$",
+          "title": "Shapiro’s star transposition identity word count",
+          "value": "Gives the exact number of full support identity words of twice the edge count on every nontrivial star and identifies that count with the number of labeled noncrossing pairings."
+        },
+        "zh": {
+          "statement": "对每个正整数 $e$，令 $K_{1,e}$ 为由一个中心和 $e$ 片叶组成的星图。令 $c_{2e}(K_{1,e})$ 为满足下列条件的边词 $(a_1,\\ldots,a_{2e})$ 的数量。每条边至少出现一次，且 $\\tau_{a_1}\\cdots\\tau_{a_{2e}}=1$。则\n\n$$c_{2e}(K_{1,e})=\\frac{(2e)!}{(e+1)!}=e!\\operatorname{Cat}_e.$$",
+          "title": "沙皮罗的星图换位恒等词计数",
+          "value": "给出每个至少有一条边的星图上长度为边数两倍的满支撑恒等词确数，并把这个计数化为带标号的非交叉配对数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boris Shapiro"
+        ],
+        "locator": "Section Four point One, page thirteen, Conjecture One, first part. The support coefficient is defined in Section Three point One, page four.",
+        "path": "README.md",
+        "prior_credit": "Shapiro gives the reduction to the tree criterion by labeling noncrossing pairings. The proved tree criterion and the classical Catalan count give the formula. Shapiro cites Goulden and Jackson and Irving and Rattan for earlier work on star transpositions.",
+        "revision": "dfd1706e450e045d153a64ee2d57945b332eb95c",
+        "sha256": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7"
+      },
+      "state": "preparing",
+      "target_digest": "cd43dc382fd2a979ae457ac78305406b21a67b4491eda38be3cd1631391fd059"
+    }
+  }
 }
