@@ -24,6 +24,30 @@
           "value": "给出每个至少有一条边的星图上长度为边数两倍的满支撑恒等词确数，并把这个计数化为带标号的非交叉配对数。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-edge star and the word consisting of two copies of its single edge are included. The edgeless one-vertex star has an isolated vertex and is outside the source definition.",
+        "correspondence": {
+          "conclusion": "The cardinality is the factorial of twice the edge count divided by the factorial of one more than the edge count, equivalently the edge-count factorial times the corresponding Catalan number.",
+          "correspondence": "Finite functions enumerate the ordered words. The image equality and list product impose the two filters. Clearing a positive factorial denominator preserves the exact equality.",
+          "definitions": "Page four defines the support coefficient with ordered edge tuples and endpoint transpositions. The center and leaf indices represent the fixed star and its edges.",
+          "hypotheses": "For each positive size the word has twice that many positions, uses every edge and has identity product in the symmetric group of star vertices.",
+          "reviewer": "site-review-ZYiz6aciFZ9FRpGp8Ld6GuHI2aeMG4tKxGtjryqniBw",
+          "scope": "The target is the original first part for every positive star size. The third part supplies a separate criterion for each suitable word on a finite tree.",
+          "source_statement": "Shapiro’s version one, Section Four point One, page thirteen, Conjecture One, first part asks for the full support identity word count for stars."
+        },
+        "dependencies": "The proposition imports Mathlib and uses finite types, finite sets, permutations, list products and natural factorials. The related upstream tree theorem supplies a proof ingredient.",
+        "domains": "A positive natural number indexes each finite simple star. Its vertices are a center and one leaf per edge. All permutations are on that vertex set.",
+        "evidence": {
+          "audit_sha256": "09ff4e154986265f0ed2bcf15953277d7eb3d75bffcd0fe38627ba15b5b30a0f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d0a98fb33ff08c0e9a1b223025a60c0094b2f7c52a1a92957a933d753600c37"
+        },
+        "nonvacuity": "For each positive edge count, listing every edge twice consecutively gives an ordered word with full support and identity product.",
+        "preparer": "site-publication-dfd1706e450e045d153a64ee2d57945b332eb95c",
+        "reviewer": "site-review-ZYiz6aciFZ9FRpGp8Ld6GuHI2aeMG4tKxGtjryqniBw",
+        "source_sha256": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7",
+        "target_digest": "cd43dc382fd2a979ae457ac78305406b21a67b4491eda38be3cd1631391fd059"
+      },
       "source": {
         "authors": [
           "Boris Shapiro"
@@ -34,7 +58,7 @@
         "revision": "dfd1706e450e045d153a64ee2d57945b332eb95c",
         "sha256": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd43dc382fd2a979ae457ac78305406b21a67b4491eda38be3cd1631391fd059"
     }
   }
