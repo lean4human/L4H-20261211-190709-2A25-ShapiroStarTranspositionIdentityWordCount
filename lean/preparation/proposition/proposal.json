@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $e$, let $K_{1,e}$ be the star with one center and $e$ leaves.",
+      "id": "positive-stars",
+      "lean_fragment": "∀ e : ℕ, 0 < e →\n    let identityWords := (Finset.univ : Finset (Fin (2 * e) → Fin e)).filter fun w =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_{2e}(K_{1,e})$ count the words $(a_1,\\ldots,a_{2e})$ in its edges that use every edge at least once and satisfy $\\tau_{a_1}\\cdots\\tau_{a_{2e}}=1$.",
+      "id": "ordered-edge-words",
+      "lean_fragment": "let identityWords := (Finset.univ : Finset (Fin (2 * e) → Fin e)).filter fun w =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in its edges that use every edge at least once",
+      "id": "full-edge-support",
+      "lean_fragment": "Finset.univ.image w = (Finset.univ : Finset (Fin e))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an edge $a=\\{u,v\\}$, the permutation $\\tau_a=(u\\ v)$ swaps its two endpoints and fixes all other vertices.",
+      "id": "endpoint-swaps",
+      "lean_fragment": "Equiv.swap (none : Option (Fin e)) (some (w i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and satisfy $\\tau_{a_1}\\cdots\\tau_{a_{2e}}=1$.",
+      "id": "identity-product",
+      "lean_fragment": "(List.ofFn (fun i : Fin (2 * e) =>\n          Equiv.swap (none : Option (Fin e)) (some (w i)))).prod = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c_{2e}(K_{1,e})=\\frac{(2e)!}{(e+1)!}=e!\\operatorname{Cat}_e.$$",
+      "id": "exact-count",
+      "lean_fragment": "identityWords.card * Nat.factorial (e + 1) = Nat.factorial (2 * e)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfd1706e450e045d153a64ee2d57945b332eb95c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the exact number of full support identity words on every star with positive edge count. It encodes edge words by finite position functions and clears the positive factorial denominator.",
+      "credit": "Boris Shapiro posed this formula in the first part of Conjecture One and gave the reduction from the tree criterion by counting labeled noncrossing pairings. Trureturing proved the finite tree criterion. Shapiro cited Goulden and Jackson and Irving and Rattan for earlier work on star transpositions.",
+      "motivation": "The transposition Cayley moments count ordered edge words with identity product. The star gives a concrete coefficient at the length equal to twice its edge count and connects this spectral expansion to Catalan enumeration.",
+      "statement": "For every positive integer $e$, let $K_{1,e}$ be the star with one center and $e$ leaves. Let $c_{2e}(K_{1,e})$ count the words $(a_1,\\ldots,a_{2e})$ in its edges that use every edge at least once and satisfy $\\tau_{a_1}\\cdots\\tau_{a_{2e}}=1$. Then\n\n$$c_{2e}(K_{1,e})=\\frac{(2e)!}{(e+1)!}=e!\\operatorname{Cat}_e.$$",
+      "title": "Shapiro’s star transposition identity word count"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述每个具有正边数的星图上满支撑恒等词的确数，以有限位置函数表示边词，并将公式中的正阶乘分母移到等式左侧。",
+      "credit": "鲍里斯·沙皮罗在猜想一第一项提出该公式，并用带标号的非交叉配对说明如何从树上判据推出它。Trureturing 证明了有限树上的判据。沙皮罗援引了古尔登与杰克逊、欧文与拉坦关于星形换位的早期研究。",
+      "motivation": "换位凯莱图的谱矩涉及按顺序计算的恒等边词。星图给出了词长等于边数两倍时的一项具体支撑系数，并把这种谱矩展开与卡塔兰计数联系起来。",
+      "statement": "对每个正整数 $e$，令 $K_{1,e}$ 为由一个中心和 $e$ 片叶组成的星图。令 $c_{2e}(K_{1,e})$ 为满足下列条件的边词 $(a_1,\\ldots,a_{2e})$ 的数量。每条边至少出现一次，且 $\\tau_{a_1}\\cdots\\tau_{a_{2e}}=1$。则\n\n$$c_{2e}(K_{1,e})=\\frac{(2e)!}{(e+1)!}=e!\\operatorname{Cat}_e.$$",
+      "title": "沙皮罗的星图换位恒等词计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190709-2A25-ShapiroStarTranspositionIdentityWordCount",
+  "review_scope": {
+    "boundary_cases": "The one-edge star and the word consisting of two copies of its single edge are included. The edgeless one-vertex star has an isolated vertex and is outside the source definition.",
+    "correspondence": {
+      "conclusion": "The cardinality is the factorial of twice the edge count divided by the factorial of one more than the edge count, equivalently the edge-count factorial times the corresponding Catalan number.",
+      "correspondence": "Finite functions enumerate the ordered words. The image equality and list product impose the two filters. Clearing a positive factorial denominator preserves the exact equality.",
+      "definitions": "Page four defines the support coefficient with ordered edge tuples and endpoint transpositions. The center and leaf indices represent the fixed star and its edges.",
+      "hypotheses": "For each positive size the word has twice that many positions, uses every edge and has identity product in the symmetric group of star vertices.",
+      "reviewer": "site-review-ZYiz6aciFZ9FRpGp8Ld6GuHI2aeMG4tKxGtjryqniBw",
+      "scope": "The target is the original first part for every positive star size. The third part supplies a separate criterion for each suitable word on a finite tree.",
+      "source_statement": "Shapiro’s version one, Section Four point One, page thirteen, Conjecture One, first part asks for the full support identity word count for stars."
+    },
+    "dependencies": "The proposition imports Mathlib and uses finite types, finite sets, permutations, list products and natural factorials. The related upstream tree theorem supplies a proof ingredient.",
+    "domains": "A positive natural number indexes each finite simple star. Its vertices are a center and one leaf per edge. All permutations are on that vertex set.",
+    "nonvacuity": "For each positive edge count, listing every edge twice consecutively gives an ordered word with full support and identity product.",
+    "preparer": "site-publication-dfd1706e450e045d153a64ee2d57945b332eb95c",
+    "reviewer": "site-review-ZYiz6aciFZ9FRpGp8Ld6GuHI2aeMG4tKxGtjryqniBw",
+    "source_sha256": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7",
+    "target_digest": "cd43dc382fd2a979ae457ac78305406b21a67b4491eda38be3cd1631391fd059"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boris Shapiro"
+    ],
+    "locator": "Section Four point One, page thirteen, Conjecture One, first part. The support coefficient is defined in Section Three point One, page four.",
+    "path": "README.md",
+    "prior_credit": "Shapiro gives the reduction to the tree criterion by labeling noncrossing pairings. The proved tree criterion and the classical Catalan count give the formula. Shapiro cites Goulden and Jackson and Irving and Rattan for earlier work on star transpositions.",
+    "revision": "dfd1706e450e045d153a64ee2d57945b332eb95c",
+    "sha256": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7"
+  },
+  "source_digest": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7",
+  "sources": {
+    "README.md": {
+      "sha256": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ e : ℕ, 0 < e →\n    let identityWords := (Finset.univ : Finset (Fin (2 * e) → Fin e)).filter fun w =>\n      Finset.univ.image w = (Finset.univ : Finset (Fin e)) ∧\n        (List.ofFn (fun i : Fin (2 * e) =>\n          Equiv.swap (none : Option (Fin e)) (some (w i)))).prod = 1\n    identityWords.card * Nat.factorial (e + 1) = Nat.factorial (2 * e)\n",
+    "state": "preparing",
+    "target_digest": "cd43dc382fd2a979ae457ac78305406b21a67b4491eda38be3cd1631391fd059"
+  },
+  "target_id": "proposition"
+}

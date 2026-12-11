@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-edge star is included. The zero-edge star would have an isolated vertex and lies outside the source domain.",
+      "clause": "positive-stars",
+      "conclusion": "The outer quantifier asks for one uniform cardinality identity throughout the positive star family.",
+      "definitions": "The none vertex is the center and some of a finite index is its leaf. Each leaf indexes one edge.",
+      "dependencies": "The encoding uses finite indices and the option type from the imported Mathlib environment.",
+      "hypotheses": "The condition of positive edge count follows from the source definition on graphs without isolated vertices.",
+      "nonvacuity": "For each positive edge count the center and the finite leaf set define an actual simple star.",
+      "quantifiers": "Every positive natural number is included as the number of edges of a star, with no upper bound.",
+      "scope_and_credit": "Shapiro states the star family as the first part of Conjecture One. His support coefficient is invariant under graph isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there is one edge the index type still gives two separate positions and exactly one possible word.",
+      "clause": "ordered-edge-words",
+      "conclusion": "The candidate finite set counts ordered words individually before applying the two filters.",
+      "definitions": "The finite domain indexes the ordered positions and the finite codomain indexes the distinct edges.",
+      "dependencies": "The finite function enumeration comes from the imported Mathlib finite type instances.",
+      "hypotheses": "The position domain enforces exactly twice the edge count. The codomain allows every star edge as a letter.",
+      "nonvacuity": "One may choose the word listing each edge twice consecutively at every positive edge count.",
+      "quantifiers": "At every allowed size the type of functions includes every assignment of a letter to each word position.",
+      "scope_and_credit": "Page four defines the coefficient on ordered edge tuples and page thirteen specializes it to the star.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique word on the one-edge star has full support in its two positions.",
+      "clause": "full-edge-support",
+      "conclusion": "The filter retains exactly the words that use every edge at least once before testing the group product.",
+      "definitions": "The image of the full position set under the word function is the support of the word.",
+      "dependencies": "Only the image of a finite set and equality with the universe of edge indices enter this condition.",
+      "hypotheses": "The words are already formed from star edges. Requiring their image to be the whole edge index set enforces full support.",
+      "nonvacuity": "Listing each edge twice consecutively gives a word whose image contains all finite edge indices.",
+      "quantifiers": "Every edge of the fixed star must appear at some position in each counted word.",
+      "scope_and_credit": "This is the use-every-edge condition of Shapiro’s definition on page four, applied to the first part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single leaf the factor is the unique nontrivial permutation of the two vertices.",
+      "clause": "endpoint-swaps",
+      "conclusion": "Each factor is the transposition of the endpoints of exactly the edge that occupies that position.",
+      "definitions": "The swap exchanges the center with the leaf named by the letter and fixes every other leaf.",
+      "dependencies": "The target uses the Mathlib endpoint swap on the option vertex type and uses no upstream theorem.",
+      "hypotheses": "Each letter names an actual edge. The option constructors ensure the two endpoints are distinct.",
+      "nonvacuity": "The permutation is defined on all star vertices for every allowed letter.",
+      "quantifiers": "At each position the chosen edge has one corresponding permutation of the same star vertex set.",
+      "scope_and_credit": "Shapiro’s page four definition sends each edge to its endpoint transposition on the vertex set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single available swap appears twice when there is one edge and its ordered product is the identity.",
+      "clause": "identity-product",
+      "conclusion": "Equality to the group identity specifies precisely the second test in the support coefficient.",
+      "definitions": "The list in increasing index order sends each position to its endpoint swap and multiplies these permutations.",
+      "dependencies": "List construction and monoid product are supplied by Mathlib on permutations of the option type.",
+      "hypotheses": "This condition is conjoined with full support. All factors use the one fixed star vertex type.",
+      "nonvacuity": "Adjacent copies of each edge cancel in the word that lists every edge twice consecutively.",
+      "quantifiers": "The product test applies to each word in the full finite collection of position functions.",
+      "scope_and_credit": "The page four group identity test applies literally to the length and graph specified by the first part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one edge the sole qualifying word gives the same factorial, two factorial, on both sides after clearing the denominator.",
+      "clause": "exact-count",
+      "conclusion": "The natural-number equality is equivalent to the exact factorial ratio in the source. The standard Catalan formula gives its other displayed expression.",
+      "definitions": "The cardinality is computed after both filters. The positive multiplier is the factorial of one plus the edge count.",
+      "dependencies": "The proposition uses the natural factorial function. The related tree characterization and Catalan enumeration pertain to a proof of the count.",
+      "hypotheses": "Positivity of the factorial permits clearing the denominator of the source formula without division rounding.",
+      "nonvacuity": "The set is finite and contains the adjacent-pair word. The positive divisor preserves the content of its exact cardinality.",
+      "quantifiers": "The equality is required at every positive size and concerns the cardinality of all qualifying words.",
+      "scope_and_credit": "Shapiro proposes this positive count in the first part and gives its reduction to the third part on page fourteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d0a98fb33ff08c0e9a1b223025a60c0094b2f7c52a1a92957a933d753600c37",
+  "repository": "lean4human/L4H-20261211-190709-2A25-ShapiroStarTranspositionIdentityWordCount",
+  "reviewer_operation": "site-review-ZYiz6aciFZ9FRpGp8Ld6GuHI2aeMG4tKxGtjryqniBw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Shapiro’s support-coefficient definition on page four, the first part of Conjecture One on page thirteen and the reduction on page fourteen against the frozen manuscript and Lean file. The encoded family covers every star in the source domain. The word type represents every ordered edge word of the required length once, the filter preserves both source conditions and the cardinality identity clears the positive factorial denominator. The manuscript states the algebraically equivalent Catalan expression with the same index. The fixed downstream tree result establishes the separate third part.",
+  "source_digest": "6eb578f37a5ee1f60345c0b37a4216c2f4c2152a08b402c5794b8c4f9294e2f7",
+  "target_id": "proposition"
+}
